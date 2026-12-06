@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site content and contact constants live in src/components/site/site-data.ts; why: one place to edit copy and numbers.
+- Animations use `motion` (motion/react); smooth scroll uses Lenis via src/components/site/smooth-scroll.ts; why: in-page nav must go through scrollToId/lockScroll so Lenis stays in sync.
+- Logo mark paths live in logo-paths.ts, traced from the user's PDF; why: loader animates real paths.
