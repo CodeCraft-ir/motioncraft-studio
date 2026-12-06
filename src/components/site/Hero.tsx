@@ -47,8 +47,20 @@ export function Hero({ play }: { play: boolean }) {
       initial="hidden"
       animate={play ? "show" : "hidden"}
       style={{ y, opacity }}
-      className="pt-32 sm:pt-40"
+      className="relative pt-32 sm:pt-40"
     >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-visible">
+        <motion.div
+          className="absolute right-[10%] top-24 size-64 rounded-full bg-matcha/25 blur-3xl sm:size-96"
+          animate={{ x: [0, -60, 20, 0], y: [0, 40, -20, 0], scale: [1, 1.15, 0.95, 1] }}
+          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div
+          className="absolute left-[5%] top-56 size-56 rounded-full bg-sand/30 blur-3xl sm:size-80"
+          animate={{ x: [0, 50, -30, 0], y: [0, -30, 30, 0], scale: [1, 0.9, 1.1, 1] }}
+          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+        />
+      </div>
       <h1 className="font-display text-[2.1rem] leading-[1.35] tracking-tight sm:text-5xl sm:leading-[1.3] lg:text-[3.6rem]">
         <W i={0}>سلام، من</W>{" "}
         <span className="inline-block align-middle">

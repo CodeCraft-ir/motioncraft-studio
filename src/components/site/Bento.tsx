@@ -1,13 +1,19 @@
 import { useState, type PointerEvent, type ReactNode } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 import { ArrowUpLeft } from "lucide-react";
 import { LogoMark } from "./Logo";
+import { IconCareer, IconCode, IconGear, IconLayers, IconPin, ScrambleText } from "./AnimatedIcons";
 import { EXPERIENCE, FA_DIGITS, PHONES, PROJECTS, STACK, STEPS } from "./site-data";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-function Tag({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <span className={`inline-flex rounded-full bg-background px-3 py-1 text-xs text-foreground shadow-sm ${className}`}>{children}</span>;
+function Tag({ children, icon }: { children: ReactNode; icon?: ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-background py-1 pe-3 ps-1.5 text-xs text-foreground shadow-sm">
+      {icon && <span className="grid size-5 place-items-center rounded-full bg-muted">{icon}</span>}
+      {children}
+    </span>
+  );
 }
 
 function Card({
@@ -21,8 +27,14 @@ function Card({
   id?: string;
   index?: number;
 }) {
+  const rx = useSpring(useMotionValue(0), { stiffness: 200, damping: 20 });
+  const ry = useSpring(useMotionValue(0), { stiffness: 200, damping: 20 });
   const onMove = (e: PointerEvent<HTMLElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
+    if (e.pointerType === "mouse") {
+      ry.set(((e.clientX - r.left) / r.width - 0.5) * 6);
+      rx.set(-((e.clientY - r.top) / r.height - 0.5) * 6);
+    }
     e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
     e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
     e.currentTarget.style.setProperty("--spot", "1");
@@ -31,7 +43,12 @@ function Card({
     <motion.article
       id={id}
       onPointerMove={onMove}
-      onPointerLeave={(e) => e.currentTarget.style.setProperty("--spot", "0")}
+      onPointerLeave={(e) => {
+        e.currentTarget.style.setProperty("--spot", "0");
+        rx.set(0);
+        ry.set(0);
+      }}
+      style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
       initial={{ opacity: 0, y: 60, scale: 0.96, filter: "blur(8px)" }}
       whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "-60px" }}
@@ -48,7 +65,7 @@ function ExperienceCard() {
   return (
     <Card id="experience" index={0} className="bg-card">
       <div className="flex items-center justify-between">
-        <Tag>سوابق و تخصص‌ها</Tag>
+        <Tag icon={<IconCareer className="size-3.5" />}>سوابق و تخصص‌ها</Tag>
         <span dir="ltr" className="font-mono text-[11px] text-muted-foreground">12+ YRS</span>
       </div>
       <div className="relative mt-6 ps-6">
@@ -81,10 +98,11 @@ function ExperienceCard() {
 }
 
 function ProjectsCard() {
+  const [hover, setHover] = useState<string | null>(null);
   return (
     <Card id="projects" index={1} className="border-transparent bg-matcha text-matcha-foreground">
       <div className="flex items-center justify-between">
-        <Tag>پروژه‌های منتخب</Tag>
+        <Tag icon={<IconLayers className="size-3.5" />}>پروژه‌های منتخب</Tag>
         <span className="text-[11px] opacity-70">{FA_DIGITS(PROJECTS.length)} محصول</span>
       </div>
       <div className="relative my-5 grid h-28 place-items-center">
@@ -108,10 +126,12 @@ function ProjectsCard() {
               href={p.url}
               target="_blank"
               rel="noreferrer"
+              onPointerEnter={() => setHover(p.name)}
+              onPointerLeave={() => setHover(null)}
               className="group flex items-center justify-between gap-3 border-t border-current/15 py-2.5"
             >
               <span className="min-w-0">
-                <span dir="ltr" className="block text-sm font-semibold transition-transform duration-300 group-hover:-translate-x-1">{p.name}</span>
+                <span dir="ltr" className="block text-sm font-semibold transition-transform duration-300 group-hover:-translate-x-1"><ScrambleText text={p.name} active={hover === p.name} /></span>
                 <span className="block truncate text-xs opacity-70">{p.desc}</span>
               </span>
               <ArrowUpLeft className="size-4 shrink-0 opacity-50 transition-all duration-300 group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100" />
@@ -127,7 +147,7 @@ function StackCard() {
   return (
     <Card id="stack" index={2} className="bg-card">
       <div className="flex items-center justify-between">
-        <Tag>پشته فنی</Tag>
+        <Tag icon={<IconCode className="size-3.5" />}>پشته فنی</Tag>
         <span dir="ltr" className="font-mono text-[11px] text-muted-foreground">{"</>"}</span>
       </div>
       <div className="mt-6 flex flex-col gap-6">
@@ -160,7 +180,7 @@ function LocationCard() {
   return (
     <Card id="contact-card" index={0} className="flex flex-col border-transparent bg-sand text-sand-foreground">
       <div className="flex items-center justify-between">
-        <Tag>موقعیت و تماس</Tag>
+        <Tag icon={<IconPin className="size-3.5" />}>موقعیت و تماس</Tag>
         <span dir="ltr" className="font-mono text-[11px] opacity-70">IR • REMOTE</span>
       </div>
       <div className="dot-grid relative my-5 grid h-36 place-items-center rounded-2xl">
@@ -191,7 +211,7 @@ function ProcessCard() {
   return (
     <Card id="process" index={1} className="flex flex-col bg-card md:col-span-2">
       <div className="flex items-center justify-between">
-        <Tag>روش کار</Tag>
+        <Tag icon={<IconGear className="size-3.5" />}>روش کار</Tag>
         <span className="text-[11px] text-muted-foreground">مهندسی انتها به انتها</span>
       </div>
       <div className="relative flex min-h-44 flex-1 items-end py-6">
