@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { animate, motion, useInView, useScroll, useTransform, type Variants } from "motion/react";
-import portrait from "@/assets/morteza-portrait.jpg.asset.json";
+const portrait = { url: "/images/morteza-portrait.jpg" };
 import { Magnetic } from "./Magnetic";
 import { WhatsAppIcon } from "./icons";
 import { FA_DIGITS, WHATSAPP_URL } from "./site-data";

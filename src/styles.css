@@ -4,12 +4,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@font-face { font-family: "Pinar"; src: url("/__l5e/assets-v1/8aefa843-ed7c-448c-99b9-04f513068ca6/Pinar-Regular.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
-@font-face { font-family: "Peyda"; src: url("/__l5e/assets-v1/b273ea3d-c19c-44d9-9e6b-2e4e9ff90099/Peyda-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
-@font-face { font-family: "Peyda"; src: url("/__l5e/assets-v1/22f6d01d-b2a9-431e-ba8c-1e73a53a5937/Peyda-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Peyda"; src: url("/__l5e/assets-v1/386278d5-e045-44f5-b4f9-16c882238dce/Peyda-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Peyda"; src: url("/__l5e/assets-v1/44c1811e-946b-4b35-965c-24ee0ddf3cb6/Peyda-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Peyda"; src: url("/__l5e/assets-v1/15356c58-7c98-41b1-b513-ef85ebcf1a60/Peyda-Bold.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
+@font-face { font-family: "Pinar"; src: url("/fonts/Pinar-Regular.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Peyda"; src: url("/fonts/Peyda-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Peyda"; src: url("/fonts/Peyda-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Peyda"; src: url("/fonts/Peyda-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Peyda"; src: url("/fonts/Peyda-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Peyda"; src: url("/fonts/Peyda-Bold.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
 
 @theme inline {
   --font-sans: "Peyda", ui-sans-serif, system-ui, sans-serif;
