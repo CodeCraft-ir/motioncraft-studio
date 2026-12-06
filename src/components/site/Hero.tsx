@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { animate, motion, useInView, useScroll, useTransform, type Variants } from "motion/react";
 const portrait = { url: "/images/morteza-portrait.jpg" };
 import { Magnetic } from "./Magnetic";
+import { Pendulum } from "./Pendulum";
 import { WhatsAppIcon } from "./icons";
 import { FA_DIGITS, WHATSAPP_URL } from "./site-data";
 
@@ -61,7 +62,8 @@ export function Hero({ play }: { play: boolean }) {
           transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
         />
       </div>
-      <h1 className="font-display text-[2.1rem] leading-[1.35] tracking-tight sm:text-5xl sm:leading-[1.3] lg:text-[3.6rem]">
+      <Pendulum play={play} />
+      <h1 className="relative z-10 font-display text-[2.1rem] leading-[1.35] tracking-tight sm:text-5xl sm:leading-[1.3] lg:text-[3.6rem]">
         <W i={0}>سلام، من</W>{" "}
         <span className="inline-block align-middle">
           <motion.span

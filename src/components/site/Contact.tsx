@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { Mail, Phone } from "lucide-react";
+import { FlashlightBeam } from "./FlashlightBeam";
 import { LogoMark } from "./Logo";
 import { Magnetic } from "./Magnetic";
 import { WhatsAppIcon } from "./icons";
@@ -17,7 +18,8 @@ export function Contact() {
 
   return (
     <section id="contact" ref={ref} className="scroll-mt-28 pb-6">
-      <motion.div style={{ scale, borderRadius: radius }} className="relative overflow-hidden bg-primary px-6 py-14 text-primary-foreground sm:px-12 sm:py-20">
+      <motion.div style={{ scale, borderRadius: radius }} className="relative overflow-hidden bg-flashlight px-6 py-14 text-flashlight-foreground sm:px-12 sm:py-20">
+        <FlashlightBeam />
         <motion.div
           className="pointer-events-none absolute -left-16 -top-10 opacity-[0.06]"
           animate={{ rotate: [0, 8, 0] }}
@@ -44,7 +46,7 @@ export function Contact() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noreferrer"
-              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-primary-foreground px-8 py-5 text-primary"
+              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-flashlight-foreground px-8 py-5 text-flashlight"
             >
               <span className="absolute inset-0 origin-bottom scale-y-0 rounded-full bg-whatsapp transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100" />
               <WhatsAppIcon className="relative size-6" />

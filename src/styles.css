@@ -46,6 +46,8 @@
   --color-sand-foreground: var(--sand-foreground);
   --color-online: var(--online);
   --color-whatsapp: var(--whatsapp);
+  --color-flashlight: var(--flashlight);
+  --color-flashlight-foreground: var(--flashlight-foreground);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -89,6 +91,8 @@
   --sand-foreground: oklch(0.2 0.01 60);
   --online: oklch(0.72 0.17 150);
   --whatsapp: oklch(0.72 0.17 150);
+  --flashlight: oklch(0.14 0 0);
+  --flashlight-foreground: oklch(0.955 0.005 95);
   --chart-1: oklch(0.43 0.035 150);
   --chart-2: oklch(0.66 0.065 60);
   --chart-3: oklch(0.2 0 0);
