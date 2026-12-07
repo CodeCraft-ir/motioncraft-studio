@@ -12,14 +12,15 @@ const LINE = ["بیا", "با", "هم", "یه", "چیز", "خوب", "بسازی�
 
 export function Contact() {
   const ref = useRef<HTMLElement>(null);
+  const sceneRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
   const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
   const radius = useTransform(scrollYProgress, [0, 1], [80, 28]);
 
   return (
     <section id="contact" ref={ref} className="scroll-mt-28 pb-6">
-      <motion.div style={{ scale, borderRadius: radius }} className="relative overflow-hidden bg-flashlight px-6 py-14 text-flashlight-foreground sm:px-12 sm:py-20">
-        <FlashlightBeam />
+      <motion.div ref={sceneRef} style={{ scale, borderRadius: radius }} className="relative touch-pan-y overflow-hidden bg-flashlight px-6 py-14 text-flashlight-foreground sm:px-12 sm:py-20">
+        <FlashlightBeam targetRef={sceneRef} />
         <motion.div
           className="pointer-events-none absolute -left-16 -top-10 opacity-[0.06]"
           animate={{ rotate: [0, 8, 0] }}
