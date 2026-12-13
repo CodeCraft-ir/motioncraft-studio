@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, animate, motion, useInView, useReducedMotion, useScroll, useTransform, type Variants } from "motion/react";
-const portrait = { url: "/images/morteza-portrait.jpg" };
+const portrait = { url: `${import.meta.env.BASE_URL}images/morteza-portrait.jpg` };
 import { Magnetic } from "./Magnetic";
 import { Pendulum } from "./Pendulum";
 import { WhatsAppIcon } from "./icons";
